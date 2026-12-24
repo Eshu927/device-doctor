@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Device Doctor - Smart Diagnostic</title>
+  <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Device Doctor</h1>
+      <p>Smart hardware, file health & diagnostic tool</p>
+    </header>
+
+    <main>
+      <!-- Scan Action + Health Score -->
+      <div class="scan-box">
+        <div class="score-wrapper" id="scoreWrapper">
+          <div class="score-header">
+            <span>Device Health Score</span>
+            <strong id="scoreText">-- / 100</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="scoreBar"></div>
+          </div>
+        </div>
+        <button id="scanBtn" class="btn-primary">Scan Device Now</button>
+        <p id="scanStatus" class="status-text">Ready to scan</p>
+      </div>
+
+      <!-- Device Specs Cards -->
+      <section class="grid">
+        <div class="card">
+          <h3>Battery</h3>
+          <p id="batteryValue">--</p>
+          <span id="batterySub">Checking...</span>
+        </div>
+
+        <div class="card">
+          <h3>Memory (RAM)</h3>
+          <p id="ramValue">--</p>
+          <span id="ramSub">Approx. limit</span>
+        </div>
+
+        <div class="card">
+          <h3>CPU Cores</h3>
+          <p id="cpuValue">--</p>
+          <span id="cpuSub">Logical cores</span>
+        </div>
+
+        <div class="card">
+          <h3>Network</h3>
+          <p id="netValue">--</p>
+          <span id="netSub">Connection status</span>
+        </div>
+
+        <div class="card">
+          <h3>App Storage</h3>
+          <p id="storageValue">--</p>
+          <span id="storageSub">Web data estimate</span>
+        </div>
+
+        <div class="card">
+          <h3>Screen</h3>
+          <p id="screenValue">--</p>
+          <span id="screenSub">Resolution</span>
+        </div>
+
+        <div class="card full-width">
+          <h3>System & Browser</h3>
+          <p id="osValue">--</p>
+          <span id="browserSub">Detecting platform...</span>
+        </div>
+      </section>
+
+      <!-- File Health & Corrupt Checker -->
+      <section class="file-section">
+        <h2>File Health & Corrupt Checker</h2>
+        <p class="section-desc">Select photos, videos, PDFs, APKs, or any files to check if they are empty, corrupted, or broken.</p>
+        <label for="fileInput" class="btn-file">Select Files to Scan</label>
+        <input type="file" id="fileInput" multiple hidden />
+        <div id="fileResults" class="file-results">
+          <p class="empty-msg">No files selected yet.</p>
+        </div>
+      </section>
+
+      <!-- Interactive Hardware Tests -->
+      <section class="tools-section">
+        <h2>Quick Hardware Tests</h2>
+        <div class="tools-grid">
+          <button id="vibrateBtn" class="btn-tool">Vibration Test</button>
+          <button id="soundBtn" class="btn-tool">Speaker Beep</button>
+          <button id="pixelBtn" class="btn-tool">Dead Pixel Test</button>
+        </div>
+      </section>
+
+      <!-- Diagnostic Report Section -->
+      <section class="report-section">
+        <div class="report-header">
+          <h2>Diagnostic Report</h2>
+          <button id="copyBtn" class="btn-copy" disabled>Copy Report</button>
+        </div>
+        <div id="reportList" class="report-list">
+          <p class="empty-msg">Click "Scan Device Now" above to view your report.</p>
+        </div>
+      </section>
+
+      <!-- Restricted / Permission Denied Section -->
+      <section class="restricted-section">
+        <h2>Restricted Scans (No Permission)</h2>
+        <p class="restricted-note">Due to Android/PC browser security rules, this app does not have permission to scan the following items automatically:</p>
+        <ul class="restricted-list">
+          <li><strong>Internal Storage & System Folders:</strong> No permission to auto-scan private phone/PC directories.</li>
+          <li><strong>Other Apps & Private Data (e.g., WhatsApp, Gallery):</strong> No permission to read files owned by other apps without manual selection.</li>
+          <li><strong>Deep Antivirus / Malware Scan:</strong> No permission to inspect system files or running app binaries.</li>
+          <li><strong>App Crash Logs & CPU Temperature:</strong> Blocked by browser sandbox for security.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>Device Doctor &bull; Built on Android</p>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Dead Pixel Overlay -->
+  <div id="pixelOverlay" class="pixel-overlay hidden">
+    <p id="pixelHint">Tap anywhere to change color (Red → Green → Blue → White → Black → Exit)</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

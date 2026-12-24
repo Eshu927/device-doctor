@@ -1,0 +1,16 @@
+{
+  "name": "Device Doctor",
+  "short_name": "DeviceDoc",
+  "description": "Smart hardware, file health & diagnostic tool",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/900/900782.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

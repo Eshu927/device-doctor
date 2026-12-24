@@ -1,0 +1,400 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 18px;
+  padding: 8px 0;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+header p {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+/* Scan & Health Score Box */
+.scan-box {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  border: 1px solid #334155;
+}
+
+.score-wrapper {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #0f172a;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #38bdf8;
+  border-radius: 99px;
+  transition: width 0.6s ease, background-color 0.4s ease;
+}
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.status-text {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* Specs Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 14px;
+  padding: 14px;
+  border: 1px solid #334155;
+}
+
+.card.full-width {
+  grid-column: span 2;
+}
+
+.card h3 {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.card p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.card span {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* File Health Checker Section */
+.file-section {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  margin-bottom: 18px;
+}
+
+.file-section h2 {
+  font-size: 1.05rem;
+  color: #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.section-desc {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.btn-file {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px dashed #38bdf8;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.btn-file:active {
+  background: #334155;
+}
+
+.file-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.file-item {
+  background: #0f172a;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  border-left: 4px solid #64748b;
+}
+
+.file-item.ok {
+  border-left-color: #22c55e;
+}
+
+.file-item.bad {
+  border-left-color: #ef4444;
+}
+
+.file-item.warn {
+  border-left-color: #f59e0b;
+}
+
+.file-name {
+  font-weight: 600;
+  color: #f1f5f9;
+  word-break: break-all;
+}
+
+.file-meta {
+  color: #94a3b8;
+  font-size: 0.75rem;
+  margin-top: 3px;
+}
+
+/* Hardware Test Tools */
+.tools-section {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  margin-bottom: 18px;
+}
+
+.tools-section h2 {
+  font-size: 1.05rem;
+  color: #f1f5f9;
+  margin-bottom: 12px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.btn-tool {
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px solid #334155;
+  padding: 10px 6px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.btn-tool:active {
+  background: #334155;
+}
+
+/* Diagnostic Report */
+.report-section {
+  background: #1e293b;
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid #334155;
+  margin-bottom: 18px;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.report-header h2 {
+  font-size: 1.05rem;
+  color: #f1f5f9;
+}
+
+.btn-copy {
+  background: #334155;
+  color: #f8fafc;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-copy:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-msg {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.report-item {
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.report-item.good {
+  background: rgba(34, 197, 94, 0.12);
+  border-left: 4px solid #22c55e;
+  color: #bbf7d0;
+}
+
+.report-item.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 4px solid #f59e0b;
+  color: #fde68a;
+}
+
+.report-item.danger {
+  background: rgba(239, 68, 68, 0.12);
+  border-left: 4px solid #ef4444;
+  color: #fecaca;
+}
+
+/* Restricted Section */
+.restricted-section {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.restricted-section h2 {
+  font-size: 1rem;
+  color: #fca5a5;
+  margin-bottom: 8px;
+}
+
+.restricted-note {
+  font-size: 0.8rem;
+  color: #fecaca;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.restricted-list {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+/* Dead Pixel Overlay */
+.pixel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.pixel-overlay.hidden {
+  display: none;
+}
+
+.pixel-overlay p {
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #475569;
+  padding-bottom: 10px;
+}
